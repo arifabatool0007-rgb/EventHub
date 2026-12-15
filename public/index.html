@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EventHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0d2a;--deep:#14173f;--panel:rgba(24,27,72,.72);--line:rgba(160,150,255,.22);--text:#f1efff;--muted:#a9a6d6;--violet:#7c5cff;--coral:#ff6b8b;--amber:#ffc857;--mint:#5ee6c1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);background:linear-gradient(180deg,#080a22,#11123a 60%,#1a1048)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;margin:0;letter-spacing:-.3px}
+
+/* animated night sky */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:var(--violet);top:-160px;left:-120px}
+.b2{width:460px;height:460px;background:var(--coral);bottom:-180px;right:-100px;animation-duration:27s}
+.b3{width:380px;height:380px;background:#2dd4bf;top:40%;left:55%;opacity:.28;animation-duration:31s}
+@keyframes drift{to{transform:translate(120px,80px) scale(1.2)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.blob,.star{animation:none}}
+
+/* header */
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 26px;background:rgba(11,13,42,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:25px}
+.brand span{background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--text);border:1px solid var(--line)}
+nav button:hover{background:var(--violet);border-color:var(--violet)}
+main{max-width:1060px;margin:26px auto;padding:0 16px 60px}
+
+/* controls */
+button{font:600 14px 'Plus Jakarta Sans',sans-serif;background:var(--violet);color:#fff;border:0;padding:9px 16px;border-radius:12px;cursor:pointer;transition:filter .2s,transform .1s}
+button:hover{filter:brightness(1.15)}button:active{transform:scale(.97)}
+button.alt{background:var(--coral)}button.gray{background:#4a4d86}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,select{font:400 14px 'Plus Jakarta Sans',sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,10,34,.7);color:var(--text);margin:3px}
+input::placeholder{color:#7f7cb4}
+select option{background:#14173f}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card{background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+.hint{font-size:12px;color:var(--muted)}
+
+/* hero */
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--coral) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:10px 0 0;max-width:48ch}
+
+/* the ticket stub */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.ev{--stub:112px;display:flex;background:linear-gradient(135deg,#232766,#1a1c52);border:0;border-radius:16px;position:relative;
+  -webkit-mask:radial-gradient(circle 10px at calc(100% - var(--stub)) 0,#0000 98%,#000),radial-gradient(circle 10px at calc(100% - var(--stub)) 100%,#0000 98%,#000);-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 10px at calc(100% - var(--stub)) 0,#0000 98%,#000),radial-gradient(circle 10px at calc(100% - var(--stub)) 100%,#0000 98%,#000);mask-composite:intersect;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--amber),var(--coral))}
+.ev .main{flex:1;padding:16px 14px 16px 20px;min-width:0}
+.ev .stub{width:var(--stub);border-left:2px dashed rgba(255,255,255,.28);padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.ev h3{font-size:20px;margin:8px 0;line-height:1.15}
+.tag{display:inline-block;background:rgba(255,200,87,.15);color:var(--amber);border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700}
+.meta{color:var(--muted);font-size:13px;margin:3px 0}
+.price{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;color:var(--amber);line-height:1}
+.price small{display:block;font:500 11px 'Plus Jakarta Sans';color:var(--muted)}
+.seats{font-size:12px;color:var(--mint);font-weight:700}.seats.low{color:var(--coral)}
+.stub input{width:58px;text-align:center;margin:0}
+.stub button{padding:7px 10px;width:100%}
+.adm{margin-top:8px}.adm button{padding:6px 10px;font-size:12px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--amber);font-family:'Bricolage Grotesque',sans-serif}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line)}
+tr:hover td{background:rgba(124,92,255,.12)}
+pre{background:#070820;color:#9ff3dc;padding:14px;border-radius:14px;overflow:auto;font-size:12px;max-height:280px;border:1px solid var(--line)}
+#msg{position:fixed;bottom:18px;right:18px;padding:13px 18px;border-radius:14px;color:#fff;display:none;max-width:340px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+</style></head><body>
+<div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<header><div class="brand">🎟️ Event<span>Hub</span></div><nav id="nav"></nav></header>
+<main id="app"></main><div id="msg"></div>
+<script>
+(function(){const bg=document.getElementById('bg'),r=Math.random;
+for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${r()*100}%;top:${r()*100}%;animation-delay:-${r()*3}s;animation-duration:${2+r()*4}s;opacity:${.3+r()*.7}`;bg.appendChild(s)}})();
+
+let token=localStorage.token||'',user=JSON.parse(localStorage.user||'null'),view='events',page=1,cat='',q='',aiInfo='',aiMode=false,aPage=1;
+const CATS=['Music','Tech','Sports','Theatre','Food','Education'];
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t,ok=true){const m=$('#msg');m.textContent=t;m.style.background=ok?'#14946f':'#d6405f';m.style.display='block';setTimeout(()=>m.style.display='none',3500)}
+async function api(url,method='GET',body){
+  const r=await fetch(url,{method,headers:{'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token})},body:body&&JSON.stringify(body)});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Error');return d}
+function go(v){view=v;render()}
+function nav(){$('#nav').innerHTML=`<button onclick="go('events')">Events</button>`+(user?`<button onclick="go('mine')">My tickets</button>`+(user.role==='admin'?`<button onclick="go('admin')">Admin</button>`:'')+`<button onclick="logout()">Logout (${esc(user.name)}, ${user.role})</button>`:`<button onclick="go('auth')">Login</button>`)}
+function logout(){token='';user=null;localStorage.clear();go('events')}
+function render(){nav();({events:renderEvents,mine:renderMine,admin:renderAdmin,auth:renderAuth})[view]()}
+
+function renderAuth(){$('#app').innerHTML=`<div class="card" style="max-width:400px;margin:30px auto"><h2>Get your pass</h2><p class="hint">Log in, or create a new account.</p>
+<input id=n placeholder="Name (register only)"><br><input id=e placeholder="Email"><br><input id=p type=password placeholder="Password"><br>
+<div class=row style="margin-top:8px"><button onclick="login()">Login</button><button class=gray onclick="reg()">Register</button></div>
+<p class="hint">Demo logins: admin@test.com / admin123 and user@test.com / user123</p></div>`}
+async function login(){try{const d=await api('/api/login','POST',{email:$('#e').value,password:$('#p').value});token=d.token;user=d.user;localStorage.token=token;localStorage.user=JSON.stringify(user);go('events')}catch(e){toast(e.message,false)}}
+async function reg(){try{await api('/api/register','POST',{name:$('#n').value,email:$('#e').value,password:$('#p').value});toast('Registered. Now log in.')}catch(e){toast(e.message,false)}}
+
+async function renderEvents(){
+  $('#app').innerHTML=`<div class="card hero"><h1>Your next night out is <em>one tap away</em></h1><p>Concerts, tech talks, matches and more. Pick your seats and walk in with a ticket.</p></div>
+  <div class="card"><div class="row">
+  <input id=s placeholder="Search by title" value="${esc(q)}"><select id=c onchange="cat=this.value;page=1;aiMode=false;renderEvents()"><option value="">All categories</option>${CATS.map(x=>`<option ${x===cat?'selected':''}>${x}</option>`).join('')}</select>
+  <button onclick="q=$('#s').value;page=1;aiMode=false;renderEvents()">Search</button></div>
+  <div class="row" style="margin-top:8px"><input id=ai style="flex:1;min-width:220px" placeholder="Ask in plain words: music events in Lahore under 2000"><button onclick="aiSearch()">Ask AI</button></div>
+  <div id=aiinfo class="hint" style="margin-top:4px">${esc(aiInfo)}</div></div><div id=list>Loading events…</div><div id=pg class=row style="justify-content:center"></div>`;
+  if(!aiMode) loadEvents()}
+async function loadEvents(){const d=await api(`/api/events?page=${page}&limit=9&category=${cat}&q=${encodeURIComponent(q)}`);showEvents(d)}
+function showEvents(d){
+  $('#list').innerHTML=`<div class=grid>${d.data.map(e=>`<div class=ev><div class=main><span class=tag>${esc(e.category)}</span><h3>${esc(e.title)}</h3>
+  <div class=meta>📍 ${esc(e.city)}</div><div class=meta>📅 ${new Date(e.date).toLocaleDateString()}</div>
+  <div class="seats ${e.availableSeats<100?'low':''}">${e.availableSeats} seats left</div>
+  ${user&&user.role==='admin'?`<div class="row adm"><button class=gray onclick="book('${e._id}',true)" title="Transaction rollback demo">Test rollback</button><button class=alt onclick="delEv('${e._id}')">Delete</button></div>`:''}</div>
+  <div class=stub><div class=price><small>Rs</small>${e.price}</div><input type=number min=1 max=10 value=1 id="q${e._id}" aria-label="Quantity">
+  <button ${e.availableSeats<1?'disabled':''} onclick="book('${e._id}')">${e.availableSeats<1?'Sold out':'Book'}</button></div></div>`).join('')||'<div class=card>No events match. Try another search.</div>'}</div>`;
+  $('#pg').innerHTML=d.pages>1?`<button ${d.page<=1?'disabled':''} onclick="page--;renderEvents()">Previous</button> <span>Page ${d.page} of ${d.pages}</span> <button ${d.page>=d.pages?'disabled':''} onclick="page++;renderEvents()">Next</button>`:''}
+async function aiSearch(){try{const d=await api('/api/ai-search','POST',{query:$('#ai').value});aiMode=true;aiInfo=`${d.source}, filter: ${JSON.stringify(d.filter)}`;showEvents(d);$('#pg').innerHTML='';$('#aiinfo').textContent=aiInfo}catch(e){toast(e.message,false)}}
+async function book(id,fail){if(!user){toast('Please log in first',false);return go('auth')}
+  try{await api('/api/book','POST',{eventId:id,quantity:+$('#q'+id).value,simulateFailure:!!fail});toast('Booked. See you there!');aiMode?0:loadEvents()}catch(e){toast(e.message,false);if(!aiMode)loadEvents()}}
+async function delEv(id){if(confirm('Delete this event?')){await api('/api/events/'+id,'DELETE');loadEvents()}}
+
+async function renderMine(){if(!user)return go('auth');const d=await api('/api/my-bookings');
+  $('#app').innerHTML=`<div class=card><h2>My tickets</h2><table><tr><th>Event</th><th>City</th><th>Qty</th><th>Amount</th><th>Status</th><th>Date</th></tr>${d.map(b=>`<tr><td>${esc(b.title)}</td><td>${esc(b.city)}</td><td>${b.quantity}</td><td>Rs ${b.amount}</td><td>${b.status}</td><td>${new Date(b.createdAt).toLocaleDateString()}</td></tr>`).join('')||'<tr><td colspan=6>No tickets yet. Book your first event.</td></tr>'}</table></div>`}
+
+async function renderAdmin(){
+  $('#app').innerHTML=`<div class=card><h2>Create event</h2><div class=row><input id=t placeholder=Title><select id=ca>${CATS.map(x=>`<option>${x}</option>`).join('')}</select>
+  <input id=ci placeholder=City value=Lahore><input id=d type=date><input id=pr type=number placeholder=Price><input id=se type=number placeholder=Seats><button onclick="addEv()">Add event</button></div></div>
+  <div class=card><h2>Database feature demos</h2><div class=row>
+  <button onclick="demo('/api/admin/invalid-insert','Validation: invalid insert')">1. Invalid insert</button>
+  <button onclick="demo('/api/admin/explain','Explain: before and after index')">3. Explain index</button>
+  <button onclick="demo('/api/admin/concurrency-test','Concurrency: 20 users, 5 seats')">6. Concurrency test</button></div>
+  <p class=hint>Indexes: see db.js. Transaction rollback: use "Test rollback" on the Events page. Access control: this page is admin only.</p><pre id=out>Results appear here.</pre></div>
+  <div class=card><h2>Aggregation report</h2><div id=rep>Loading…</div></div>
+  <div class=card><h2>All bookings (paginated)</h2><div id=bk></div></div>`;
+  report();bookings()}
+async function addEv(){try{await api('/api/events','POST',{title:$('#t').value,category:$('#ca').value,city:$('#ci').value,date:$('#d').value,price:$('#pr').value,totalSeats:$('#se').value});toast('Event created')}catch(e){toast(e.message,false)}}
+async function demo(u,t){try{const d=await api(u,'POST');$('#out').textContent=t+'\n\n'+JSON.stringify(d,null,2)}catch(e){toast(e.message,false)}}
+async function report(){const d=await api('/api/admin/report');const tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  $('#rep').innerHTML=`<h3>Top 10 events by revenue</h3>`+tb(['Event','Category','Bookings','Tickets','Revenue'],d.topEvents.map(e=>[e.title,e.category,e.bookings,e.tickets,'Rs '+e.revenue.toLocaleString()]))+
+  `<h3 style="margin-top:16px">Revenue by category</h3>`+tb(['Category','Tickets','Revenue'],d.byCategory.map(e=>[e._id,e.tickets,'Rs '+e.revenue.toLocaleString()]))+
+  `<h3 style="margin-top:16px">Bookings by status</h3>`+tb(['Status','Count'],d.byStatus.map(e=>[e._id,e.count]))}
+async function bookings(){const d=await api(`/api/admin/bookings?page=${aPage}&limit=15`);
+  $('#bk').innerHTML=`<table><tr><th>ID</th><th>Event</th><th>Qty</th><th>Amount</th><th>Status</th></tr>${d.data.map(b=>`<tr><td>${b._id.slice(-6)}</td><td>${b.eventId.slice(-6)}</td><td>${b.quantity}</td><td>${b.amount}</td><td>${b.status}</td></tr>`).join('')}</table>
+  <div class=row style="margin-top:10px"><button ${aPage<=1?'disabled':''} onclick="aPage--;bookings()">Previous</button> Page ${d.page} of ${d.pages} (${d.total.toLocaleString()} bookings) <button ${aPage>=d.pages?'disabled':''} onclick="aPage++;bookings()">Next</button></div>`}
+render();
+</script></body></html>
